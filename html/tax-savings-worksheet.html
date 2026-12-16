@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tax-Savings Worksheet — Free Gig Worker Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #1f2937; line-height: 1.5; padding: 20px; max-width: 900px; margin: 0 auto; }
+  header { border-bottom: 3px solid #111827; padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px 0; }
+  .org { font-size: 0.9rem; color: #4b5563; margin: 0 0 8px 0; }
+  .org b { color: #111827; }
+  .intro { font-size: 0.95rem; color: #374151; margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 0.9rem; }
+  th, td { border: 1px solid #9ca3af; padding: 8px 10px; text-align: left; }
+  th { background: #f3f4f6; font-weight: 600; }
+  td input { width: 100%; border: 1px solid #d1d5db; border-radius: 4px; padding: 6px; font-size: 0.9rem; background: #fff; }
+  td input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+  .money { text-align: right; }
+  .money input { text-align: right; }
+  .result-row td { font-weight: 700; background: #eef2f7; }
+  .result-row .value { font-size: 1.1rem; }
+  .totals { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .totals div { flex: 1; min-width: 170px; border: 1px solid #d1d5db; border-radius: 6px; padding: 12px 14px; background: #f9fafb; }
+  .totals b { display: block; font-size: 0.8rem; color: #4b5563; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .totals .value { font-size: 1.25rem; font-weight: 700; color: #111827; }
+  .controls { margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button { background: #111827; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; cursor: pointer; }
+  button:hover { background: #374151; }
+  button.secondary { background: #e5e7eb; color: #1f2937; }
+  button.secondary:hover { background: #d1d5db; }
+  .example { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 12px 14px; margin: 20px 0; font-size: 0.9rem; }
+  .example b { color: #92400e; }
+  .example table { margin: 8px 0 0 0; font-size: 0.85rem; width: auto; }
+  .deadlines { list-style: none; padding: 0; margin: 16px 0; display: flex; gap: 16px; flex-wrap: wrap; }
+  .deadlines li { border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 12px; background: #f9fafb; font-size: 0.9rem; }
+  .callout { background: #eff6ff; border: 1px solid #3b82f6; border-radius: 6px; padding: 12px 14px; margin: 20px 0; font-size: 0.9rem; }
+  .callout b { color: #1d4ed8; }
+  .disclaimer { font-size: 0.8rem; color: #6b7280; border-top: 1px solid #e5e7eb; margin-top: 32px; padding-top: 12px; }
+  @media print {
+    body { padding: 0; }
+    .controls, button { display: none !important; }
+    td input { border: none; background: transparent !important; outline: none !important; box-shadow: none !important; }
+    table { margin-bottom: 18px; }
+    .disclaimer { font-size: 0.7rem; }
+    .example, .callout { background: #fff; border-color: #9ca3af; }
+  }
+</style>
+</head>
+<body>
+<header>
+<h1>Tax-Savings Worksheet</h1>
+<p class="org"><b>Asdale Dynamics, LLC</b> &middot; Free Gig Worker Kit</p>
+</header>
+
+<p class="intro">Gig work has no tax withholding, so self-employment tax and income tax are your responsibility. Set money aside each month so you are not surprised at tax time. This worksheet gives a rough estimate only &mdash; not a tax calculation. Confirm current IRS rates and brackets with a tax professional.</p>
+
+<div class="controls">
+<button type="button" onclick="calcAll()">Calculate</button>
+<button type="button" class="secondary" onclick="clearForm()">Clear all</button>
+</div>
+
+<form>
+<table id="estimate">
+<thead>
+<tr><th style="width:4%">Line</th><th style="width:56%">Description</th><th style="width:20%" class="money">Amount</th><th style="width:20%">Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Gross gig income (from Earnings Tracker)</td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td>All platforms combined</td></tr>
+<tr><td>2</td><td>Mileage deduction (business miles &times; IRS rate)</td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td>From Mileage Log</td></tr>
+<tr><td>3</td><td>Other business expenses (from Expense Log)</td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td>Fuel, phone, parking, etc.</td></tr>
+<tr class="result-row"><td>4</td><td>Estimated net profit (Line 1 &minus; Line 2 &minus; Line 3)</td><td class="money"><input readonly class="value"></td><td>What you are taxed on</td></tr>
+<tr><td>5</td><td>Estimated self-employment tax (~15.3% of Line 4)</td><td class="money"><input type="number" step="0.01" min="0" value="0" oninput="calcRow(this)"></td><td>Social Security + Medicare</td></tr>
+<tr><td>6</td><td>Estimated income tax</td><td class="money"><input type="number" step="0.01" min="0" value="0" oninput="calcRow(this)"></td><td>Depends on your bracket</td></tr>
+<tr class="result-row"><td>7</td><td>Total monthly tax set-aside (Line 5 + Line 6)</td><td class="money"><input readonly class="value"></td><td>Move this to savings</td></tr>
+<tr><td>8</td><td>Per-paycheck set-aside</td><td class="money"><input type="number" step="0.01" min="0" value="0" oninput="calcRow(this)"></td><td>Line 7 &divide; pay periods</td></tr>
+</tbody>
+</table></form>
+
+<div class="totals">
+<div><b>Monthly set-aside</b><div class="value" id="set-aside">0.00</div></div>
+<div><b>Quarterly estimate</b><div class="value" id="quarterly">0.00</div></div>
+</div>
+
+<ul class="deadlines">
+<li>April 15</li>
+<li>June 15</li>
+<li>September 15</li>
+<li>January 15</li>
+</ul>
+<p style="font-size:0.85rem; color:#4b5563; margin:4px 0 20px 0;">IRS quarterly estimated payment deadlines (Form 1040-ES). Pay if you expect to owe $1,000 or more for the year.</p>
+
+<div class="example"><b>Example:</b>
+<table>
+<tr><th>Line</th><th class="money">Amount</th></tr>
+<tr><td>1 Gross gig income</td><td class="money">2,400.00</td></tr>
+<tr><td>2 Mileage deduction (400 mi &times; $0.70)</td><td class="money">280.00</td></tr>
+<tr><td>3 Other expenses</td><td class="money">120.00</td></tr>
+<tr class="result-row"><td>4 Estimated net profit</td><td class="money value">2,000.00</td></tr>
+<tr><td>5 Self-employment tax (~15.3%)</td><td class="money">306.00</td></tr>
+<tr><td>6 Estimated income tax</td><td class="money">200.00</td></tr>
+<tr class="result-row"><td>7 Total monthly set-aside</td><td class="money value">506.00</td></tr>
+</table>
+<p style="margin:6px 0 0 0; font-size:0.85rem;">The $0.70 rate is only an illustration &mdash; use the actual IRS standard mileage rate for the tax year.</p>
+</div>
+
+<div class="callout"><b>Tip:</b> Open a separate savings account labeled "Taxes" and move your set-aside there after every payout.</div>
+
+<p class="disclaimer">Published by Asdale Dynamics, LLC. Free &middot; no account required &middot; works offline &middot; not tax advice. Talk to a tax professional before filing.</p>
+
+<script>
+function parseMoney(s) { const n = parseFloat(String(s).replace(/[$,]/g, "")); return Number.isFinite(n) ? n : 0; }
+function fmt(n) { return n.toFixed(2); }
+function rowInput(tr, idx) { return tr.querySelectorAll("input")[idx]; }
+function calcRow(input) {
+  const tr = input.closest("tr");
+  const cells = tr.querySelectorAll("input");
+  const gross = parseMoney(cells[0] ? cells[0].value : 0);
+  // handled centrally
+  calcAll();
+}
+function calcAll() {
+  const rows = document.querySelectorAll("#estimate tbody tr");
+  const g = parseMoney(rowInput(rows[0], 0).value);
+  const m = parseMoney(rowInput(rows[1], 0).value);
+  const e = parseMoney(rowInput(rows[2], 0).value);
+  const net = g - m - e;
+  rowInput(rows[3], 0).value = fmt(net >= 0 ? net : 0);
+  const seTax = parseMoney(rowInput(rows[4], 0).value) || (net * 0.153);
+  rowInput(rows[4], 0).value = fmt(seTax);
+  const incTax = parseMoney(rowInput(rows[5], 0).value);
+  const total = seTax + incTax;
+  rowInput(rows[6], 0).value = fmt(total);
+  const perPay = parseMoney(rowInput(rows[7], 0).value);
+  document.getElementById("set-aside").textContent = fmt(total);
+  document.getElementById("quarterly").textContent = fmt(total * 3);
+}
+function clearForm() {
+  if (!confirm("Clear every filled field?")) return;
+  document.querySelectorAll("#estimate input").forEach(i => { i.value = ""; });
+  calcAll();
+}
+</script>
+</body>
+</html>

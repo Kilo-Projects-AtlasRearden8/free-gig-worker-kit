@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mileage Log — Free Gig Worker Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #1f2937; line-height: 1.5; padding: 20px; max-width: 900px; margin: 0 auto; }
+  header { border-bottom: 3px solid #111827; padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px 0; }
+  .org { font-size: 0.9rem; color: #4b5563; margin: 0 0 8px 0; }
+  .org b { color: #111827; }
+  .intro { font-size: 0.95rem; color: #374151; margin-bottom: 20px; }
+  .intro ul { margin: 6px 0 0 18px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 0.9rem; }
+  th, td { border: 1px solid #9ca3af; padding: 8px 10px; text-align: left; }
+  th { background: #f3f4f6; font-weight: 600; }
+  td input { width: 100%; border: 1px solid #d1d5db; border-radius: 4px; padding: 6px; font-size: 0.9rem; background: #fff; }
+  td input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+  .total-row td { font-weight: 700; background: #eef2f7; }
+  .totals { display: flex; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  .totals div { flex: 1; min-width: 200px; border: 1px solid #d1d5db; border-radius: 6px; padding: 12px 14px; background: #f9fafb; }
+  .totals b { display: block; font-size: 0.8rem; color: #4b5563; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .totals .value { font-size: 1.25rem; font-weight: 700; color: #111827; }
+  .controls { margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button { background: #111827; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; cursor: pointer; }
+  button:hover { background: #374151; }
+  button.secondary { background: #e5e7eb; color: #1f2937; }
+  button.secondary:hover { background: #d1d5db; }
+  .example { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 12px 14px; margin: 20px 0; font-size: 0.9rem; }
+  .example b { color: #92400e; }
+  .example table { margin: 8px 0 0 0; font-size: 0.85rem; }
+  .disclaimer { font-size: 0.8rem; color: #6b7280; border-top: 1px solid #e5e7eb; margin-top: 32px; padding-top: 12px; }
+  @media print {
+    body { padding: 0; }
+    .controls, button { display: none !important; }
+    td input { border: none; background: transparent !important; outline: none !important; box-shadow: none !important; }
+    table { margin-bottom: 18px; }
+    .disclaimer { font-size: 0.7rem; }
+    .example { background: #fff; border-color: #9ca3af; }
+  }
+</style>
+</head>
+<body>
+<header>
+<h1>Mileage Log</h1>
+<p class="org"><b>Asdale Dynamics, LLC</b> &middot; Free Gig Worker Kit</p>
+</header>
+
+<p class="intro">Track every business trip so you can claim the standard mileage deduction on Schedule C. Record the date, odometer start and end, business purpose, and the delivery app for each trip. Business miles = end odometer minus start odometer. Commuting miles are not deductible &mdash; only log miles driven between deliveries and to pick up orders.</p>
+
+<div class="controls">
+<button type="button" onclick="calcRow(this)">Calc row</button>
+<button type="button" onclick="calcAll()">Calc all</button>
+<button type="button" class="secondary" onclick="clearForm()">Clear all</button>
+</div>
+
+<form>
+<table id="mileage">
+<thead>
+<tr><th style="width:4%">#</th><th style="width:12%">Date</th><th style="width:14%">Start odometer</th><th style="width:14%">End odometer</th><th style="width:12%">Business miles</th><th style="width:30%">Purpose</th><th style="width:14%">App / platform</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>2</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>3</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>4</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>5</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>6</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>7</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>8</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>9</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>10</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>11</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>12</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>13</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>14</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>15</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>16</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>17</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>18</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>19</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+<tr><td>20</td><td><input></td><td><input oninput="calcRow(this)"></td><td><input oninput="calcRow(this)"></td><td><input readonly></td><td><input></td><td><input></td></tr>
+</tbody>
+</table></form>
+
+<div class="totals">
+<div><b>Weekly business miles</b><div class="value" id="weekly-total">0</div></div>
+<div><b>Monthly business miles</b><div class="value" id="monthly-total">0</div></div>
+</div>
+
+<div class="example"><b>Example:</b> 03/05/2026 &middot; start 48,210 &middot; end 48,350 &middot; 140 business miles &middot; dinner deliveries &middot; DoorDash.</div>
+
+<p class="disclaimer">Published by Asdale Dynamics, LLC. Free &middot; no account required &middot; works offline &middot; not tax advice. Confirm current IRS mileage rates and recordkeeping rules with a tax professional.</p>
+
+<script>
+function inputsOf(row) { return row.querySelectorAll("input"); }
+function calcRow(btnOrInput) {
+  const row = btnOrInput.closest("tr");
+  const ins = inputsOf(row);
+  const start = parseNumber(ins[1].value);
+  const end = parseNumber(ins[2].value);
+  const miles = (start && end && end >= start) ? (end - start) : "";
+  ins[4].value = miles;
+  updateTotals();
+}
+function calcAll() {
+  document.querySelectorAll("#mileage tbody tr").forEach(calcRow);
+}
+function updateTotals() {
+  let weekly = 0, monthly = 0;
+  document.querySelectorAll("#mileage tbody tr").forEach(row => {
+    const v = parseNumber(inputsOf(row)[4].value);
+    if (v) { weekly += v; monthly += v; }
+  });
+  document.getElementById("weekly-total").textContent = weekly.toLocaleString();
+  document.getElementById("monthly-total").textContent = monthly.toLocaleString();
+}
+function parseNumber(s) { const n = parseFloat(String(s).replace(/,/g, "")); return Number.isFinite(n) ? n : null; }
+function clearForm() {
+  if (!confirm("Clear every filled field?")) return;
+  document.querySelectorAll("#mileage input").forEach(i => { i.value = ""; });
+  updateTotals();
+}
+document.querySelectorAll("#mileage tbody tr").forEach(calcRow);
+</script>
+</body>
+</html>

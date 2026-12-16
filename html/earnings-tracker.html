@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earnings Tracker — Free Gig Worker Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #1f2937; line-height: 1.5; padding: 20px; max-width: 900px; margin: 0 auto; }
+  header { border-bottom: 3px solid #111827; padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px 0; }
+  .org { font-size: 0.9rem; color: #4b5563; margin: 0 0 8px 0; }
+  .org b { color: #111827; }
+  .intro { font-size: 0.95rem; color: #374151; margin-bottom: 20px; }
+  .intro ul { margin: 6px 0 0 18px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 0.9rem; }
+  th, td { border: 1px solid #9ca3af; padding: 8px 10px; text-align: left; }
+  th { background: #f3f4f6; font-weight: 600; }
+  td input { width: 100%; border: 1px solid #d1d5db; border-radius: 4px; padding: 6px; font-size: 0.9rem; background: #fff; }
+  td input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+  .money { text-align: right; }
+  .money input { text-align: right; }
+  .total-row td { font-weight: 700; background: #eef2f7; }
+  .totals { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .totals div { flex: 1; min-width: 150px; border: 1px solid #d1d5db; border-radius: 6px; padding: 12px 14px; background: #f9fafb; }
+  .totals b { display: block; font-size: 0.8rem; color: #4b5563; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .totals .value { font-size: 1.25rem; font-weight: 700; color: #111827; }
+  .controls { margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button { background: #111827; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; cursor: pointer; }
+  button:hover { background: #374151; }
+  button.secondary { background: #e5e7eb; color: #1f2937; }
+  button.secondary:hover { background: #d1d5db; }
+  .example { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 12px 14px; margin: 20px 0; font-size: 0.9rem; }
+  .example b { color: #92400e; }
+  .disclaimer { font-size: 0.8rem; color: #6b7280; border-top: 1px solid #e5e7eb; margin-top: 32px; padding-top: 12px; }
+  @media print {
+    body { padding: 0; }
+    .controls, button { display: none !important; }
+    td input { border: none; background: transparent !important; outline: none !important; box-shadow: none !important; }
+    table { margin-bottom: 18px; }
+    .disclaimer { font-size: 0.7rem; }
+    .example { background: #fff; border-color: #9ca3af; }
+  }
+</style>
+</head>
+<body>
+<header>
+<h1>Earnings Tracker</h1>
+<p class="org"><b>Asdale Dynamics, LLC</b> &middot; Free Gig Worker Kit</p>
+</header>
+
+<p class="intro">Record every dollar you earn from gig and delivery platforms so you know your real monthly income. Log gross pay, tips, and bonuses for each payout or shift. Always track gross pay before platform fees &mdash; fees go in the Expense Log if you want to deduct them.</p>
+
+<div class="controls">
+<button type="button" onclick="calcRow(this)">Calc row</button>
+<button type="button" onclick="calcAll()">Calc all</button>
+<button type="button" class="secondary" onclick="clearForm()">Clear all</button>
+</div>
+
+<form>
+<table id="earnings">
+<thead>
+<tr><th style="width:12%">Date</th><th style="width:14%">Platform</th><th style="width:20%">Shift / payout</th><th style="width:13%" class="money">Gross pay</th><th style="width:11%" class="money">Tips</th><th style="width:12%" class="money">Bonuses</th><th style="width:14%" class="money">Total</th></tr>
+</thead>
+<tbody>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td class="money"><input readonly></td></tr>
+</tbody>
+</table></form>
+
+<div class="totals">
+<div><b>Monthly gross pay</b><div class="value" id="gross-total">0.00</div></div>
+<div><b>Monthly tips</b><div class="value" id="tips-total">0.00</div></div>
+<div><b>Monthly bonuses</b><div class="value" id="bonus-total">0.00</div></div>
+<div><b>Monthly grand total</b><div class="value" id="grand-total">0.00</div></div>
+</div>
+
+<div class="example"><b>Example:</b> 03/05/2026 &middot; DoorDash &middot; evening shift &middot; gross $145.00 &middot; tips $28.00 &middot; bonus $5.00 &middot; total $178.00.</div>
+
+<p class="disclaimer">Published by Asdale Dynamics, LLC. Free &middot; no account required &middot; works offline &middot; not tax advice. Cash tips are income too &mdash; write them down the same shift.</p>
+
+<script>
+function inputsOf(row) { return row.querySelectorAll("input"); }
+function parseMoney(s) { const n = parseFloat(String(s).replace(/[$,]/g, "")); return Number.isFinite(n) ? n : 0; }
+function fmt(n) { return n.toFixed(2); }
+function calcRow(btnOrInput) {
+  const row = btnOrInput.closest("tr");
+  const ins = inputsOf(row);
+  const gross = parseMoney(ins[3].value);
+  const tips = parseMoney(ins[4].value);
+  const bonus = parseMoney(ins[5].value);
+  ins[6].value = fmt(gross + tips + bonus);
+  updateTotals();
+}
+function calcAll() { document.querySelectorAll("#earnings tbody tr").forEach(calcRow); }
+function updateTotals() {
+  let gross = 0, tips = 0, bonus = 0;
+  document.querySelectorAll("#earnings tbody tr").forEach(row => {
+    const ins = inputsOf(row);
+    gross += parseMoney(ins[3].value);
+    tips += parseMoney(ins[4].value);
+    bonus += parseMoney(ins[5].value);
+  });
+  document.getElementById("gross-total").textContent = fmt(gross);
+  document.getElementById("tips-total").textContent = fmt(tips);
+  document.getElementById("bonus-total").textContent = fmt(bonus);
+  document.getElementById("grand-total").textContent = fmt(gross + tips + bonus);
+}
+function clearForm() {
+  if (!confirm("Clear every filled field?")) return;
+  document.querySelectorAll("#earnings input").forEach(i => { i.value = ""; });
+  updateTotals();
+}
+document.querySelectorAll("#earnings tbody tr").forEach(calcRow);
+</script>
+</body>
+</html>

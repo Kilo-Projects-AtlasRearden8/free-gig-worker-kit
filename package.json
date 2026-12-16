@@ -1,0 +1,13 @@
+{
+  "name": "free-gig-worker-kit",
+  "version": "1.0.0",
+  "description": "Free fillable, printable mileage log, earnings tracker, expense log, and tax-savings worksheet for gig and delivery workers. By Asdale Dynamics, LLC.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

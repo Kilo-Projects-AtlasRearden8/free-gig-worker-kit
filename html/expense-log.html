@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expense Log — Free Gig Worker Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #1f2937; line-height: 1.5; padding: 20px; max-width: 900px; margin: 0 auto; }
+  header { border-bottom: 3px solid #111827; padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px 0; }
+  .org { font-size: 0.9rem; color: #4b5563; margin: 0 0 8px 0; }
+  .org b { color: #111827; }
+  .intro { font-size: 0.95rem; color: #374151; margin-bottom: 20px; }
+  .intro ul { margin: 6px 0 0 18px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 0.9rem; }
+  th, td { border: 1px solid #9ca3af; padding: 8px 10px; text-align: left; }
+  th { background: #f3f4f6; font-weight: 600; }
+  td input { width: 100%; border: 1px solid #d1d5db; border-radius: 4px; padding: 6px; font-size: 0.9rem; background: #fff; }
+  td input:focus { outline: 2px solid #2563eb; border-color: #2563eb; }
+  .money { text-align: right; }
+  .money input { text-align: right; }
+  .total-row td { font-weight: 700; background: #eef2f7; }
+  .totals { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .totals div { flex: 1; min-width: 150px; border: 1px solid #d1d5db; border-radius: 6px; padding: 12px 14px; background: #f9fafb; }
+  .totals b { display: block; font-size: 0.8rem; color: #4b5563; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .totals .value { font-size: 1.25rem; font-weight: 700; color: #111827; }
+  .controls { margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button { background: #111827; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; cursor: pointer; }
+  button:hover { background: #374151; }
+  button.secondary { background: #e5e7eb; color: #1f2937; }
+  button.secondary:hover { background: #d1d5db; }
+  .example { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 12px 14px; margin: 20px 0; font-size: 0.9rem; }
+  .example b { color: #92400e; }
+  .disclaimer { font-size: 0.8rem; color: #6b7280; border-top: 1px solid #e5e7eb; margin-top: 32px; padding-top: 12px; }
+  @media print {
+    body { padding: 0; }
+    .controls, button { display: none !important; }
+    td input { border: none; background: transparent !important; outline: none !important; box-shadow: none !important; }
+    table { margin-bottom: 18px; }
+    .disclaimer { font-size: 0.7rem; }
+    .example { background: #fff; border-color: #9ca3af; }
+  }
+</style>
+</head>
+<body>
+<header>
+<h1>Expense Log</h1>
+<p class="org"><b>Asdale Dynamics, LLC</b> &middot; Free Gig Worker Kit</p>
+</header>
+
+<p class="intro">Track every cost of running your gig vehicle and business. Many of these expenses are deductible on Schedule C, which lowers your taxable income. Common categories: fuel, oil changes, maintenance, tires, car washes, phone plan, mounts and chargers, parking, tolls, insurance, registration. Save receipts or take photos of them.</p>
+
+<div class="controls">
+<button type="button" onclick="calcRow(this)">Calc row</button>
+<button type="button" onclick="calcAll()">Calc all</button>
+<button type="button" class="secondary" onclick="clearForm()">Clear all</button>
+</div>
+
+<form>
+<table id="expenses">
+<thead>
+<tr><th style="width:12%">Date</th><th style="width:16%">Category</th><th style="width:36%">Description</th><th style="width:16%" class="money">Amount</th><th style="width:16%">Receipt saved?</th><th style="width:4%" class="money">#</th></tr>
+</thead>
+<tbody>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">1</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">2</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">3</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">4</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">5</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">6</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">7</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">8</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">9</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">10</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">11</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">12</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">13</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">14</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">15</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">16</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">17</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">18</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">19</td></tr>
+<tr><td><input></td><td><input></td><td><input></td><td class="money"><input type="number" step="0.01" min="0" oninput="calcRow(this)"></td><td><input></td><td class="money">20</td></tr>
+</tbody>
+</table></form>
+
+<div class="totals">
+<div><b>Monthly fuel</b><div class="value" id="fuel-total">0.00</div></div>
+<div><b>Monthly maintenance</b><div class="value" id="maint-total">0.00</div></div>
+<div><b>Monthly phone</b><div class="value" id="phone-total">0.00</div></div>
+<div><b>Monthly parking &amp; tolls</b><div class="value" id="parking-total">0.00</div></div>
+<div><b>Monthly grand total</b><div class="value" id="grand-total">0.00</div></div>
+</div>
+
+<div class="example"><b>Example:</b> 03/05/2026 &middot; Fuel &middot; fill-up before weekend shift &middot; $42.00 &middot; receipt saved: yes.</div>
+
+<p class="disclaimer">Published by Asdale Dynamics, LLC. Free &middot; no account required &middot; works offline &middot; not tax advice. You can deduct either actual expenses or the standard mileage rate &mdash; not both.</p>
+
+<script>
+function inputsOf(row) { return row.querySelectorAll("input"); }
+function parseMoney(s) { const n = parseFloat(String(s).replace(/[$,]/g, "")); return Number.isFinite(n) ? n : 0; }
+function fmt(n) { return n.toFixed(2); }
+function categoryOf(row) { return inputsOf(row)[1].value.trim().toLowerCase(); }
+function calcRow(btnOrInput) {
+  const row = btnOrInput.closest("tr");
+  // amount column only needs to be a valid number; totals are computed by category below
+  updateTotals();
+}
+function calcAll() { document.querySelectorAll("#expenses tbody tr").forEach(calcRow); }
+function updateTotals() {
+  const sums = { fuel: 0, maintenance: 0, phone: 0, parking: 0, other: 0 };
+  document.querySelectorAll("#expenses tbody tr").forEach(row => {
+    const ins = inputsOf(row);
+    const amt = parseMoney(ins[3].value);
+    const cat = categoryOf(row);
+    if (cat.includes("fuel") || cat.includes("gas")) sums.fuel += amt;
+    else if (cat.includes("maint") || cat.includes("repair") || cat.includes("tire") || cat.includes("oil")) sums.maintenance += amt;
+    else if (cat.includes("phone")) sums.phone += amt;
+    else if (cat.includes("park") || cat.includes("toll")) sums.parking += amt;
+    else if (amt) sums.other += amt;
+  });
+  document.getElementById("fuel-total").textContent = fmt(sums.fuel);
+  document.getElementById("maint-total").textContent = fmt(sums.maintenance);
+  document.getElementById("phone-total").textContent = fmt(sums.phone);
+  document.getElementById("parking-total").textContent = fmt(sums.parking);
+  document.getElementById("grand-total").textContent = fmt(Object.values(sums).reduce((a, b) => a + b, 0));
+}
+function clearForm() {
+  if (!confirm("Clear every filled field?")) return;
+  document.querySelectorAll("#expenses input").forEach(i => { i.value = ""; });
+  updateTotals();
+}
+</script>
+</body>
+</html>
